@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobGuard – Fake Job Advertisement Checker</title>
+<meta name="description" content="Paste a job advertisement and see the warning signs of employment fraud, with reasons and safety advice.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("jg_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="#check">JobGuard</a>
+  <nav aria-label="Main"><a href="#check">Checker</a><a href="#how">How it works</a><a href="#signals">Warning signs</a><a href="#reports">Reports</a><a href="#about">About</a></nav>
+  <button id="theme" class="icon" aria-label="Switch colour theme" title="Switch colour theme">◐</button>
+</div></header>
+
+<main class="wrap">
+<section id="check" class="hero">
+  <div class="intro">
+    <h1>Is this job offer real? Check it before you reply.</h1>
+    <p class="lead">Paste the advertisement. JobGuard highlights fee requests, pressure tactics, sensitive-data requests and mismatched contact details, then tells you what to do next.</p>
+    <p class="note">Decision support only. A result is never proof that a job is genuine or fraudulent. Your text stays in your browser.</p>
+  </div>
+
+  <div class="grid">
+    <form id="form" class="card" novalidate>
+      <div class="chips" aria-label="Try an example">
+        <span>Try:</span>
+        <button type="button" class="chip" data-sample="scam">Scam-style ad</button>
+        <button type="button" class="chip" data-sample="real">Genuine-style ad</button>
+      </div>
+      <label for="ad">Advertisement text</label>
+      <textarea id="ad" rows="9" placeholder="Paste the full job post or recruiter message here" required></textarea>
+      <div class="meta"><span id="count">0 characters</span><span>Ctrl + Enter to analyse</span></div>
+      <details>
+        <summary>Add company details for a consistency check (optional)</summary>
+        <div class="row">
+          <div><label for="co">Company name</label><input id="co" autocomplete="off"></div>
+          <div><label for="site">Website or domain</label><input id="site" placeholder="example.com" autocomplete="off"></div>
+          <div><label for="mail">Contact email</label><input id="mail" type="email" placeholder="hr@example.com" autocomplete="off"></div>
+        </div>
+      </details>
+      <div class="btns"><button class="primary" type="submit">Analyse advertisement</button><button type="button" class="ghost" id="clear">Clear</button></div>
+      <p id="err" class="err" role="alert" hidden>Paste some advertisement text first.</p>
+    </form>
+
+    <div class="card result" id="out" aria-live="polite">
+      <div class="empty"><div class="shield">🛡️</div><h2>Your result appears here</h2><p>Paste an ad and select Analyse, or try one of the examples.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how"><h2>How it works</h2>
+<ol class="steps">
+<li><b>Input</b>Paste the ad and, if you have them, the company website and contact email.</li>
+<li><b>Preprocessing</b>Text is normalised and missing fields are handled.</li>
+<li><b>Signal extraction</b>Warning indicators are detected and weighted.</li>
+<li><b>Analysis</b>Weighted rules and contact-consistency checks run together.</li>
+<li><b>Risk output</b>Signals combine into a score, a category and reasons.</li>
+<li><b>Safety response</b>You get verification advice and can save a report.</li>
+</ol>
+<p class="note">When the Python back end is connected, the trained TF-IDF and Logistic Regression model adds a text-based estimate to the rule checks. Without it (for example on GitHub Pages alone) the site falls back to browser-only rules. Company registration and domain age are not verified.</p>
+</section>
+
+<section id="signals"><h2>Warning signs</h2>
+<div class="cols">
+<ul>
+<li><b>Payment requests.</b> Registration, training, kit or interview fees.</li>
+<li><b>Unrealistic claims.</b> Very high pay, guaranteed income, no skills needed.</li>
+<li><b>Urgency.</b> “Apply now”, “limited seats”.</li>
+<li><b>Sensitive data.</b> ID numbers, bank details, passwords, OTPs.</li>
+<li><b>Unofficial contact.</b> Chat apps, free email services, or an email that does not match the company domain.</li>
+</ul>
+<div class="callout"><b>Signals, not verdicts.</b> Genuine ads can show some of these. A small business may use a free email address, so that alone is weak evidence. Always confirm the vacancy on the company’s official website.</div>
+</div></section>
+
+<section id="reports"><h2>Saved reports</h2>
+<p>Reports are stored only on this device and hold the risk level and the first 80 characters of the ad. Nothing is uploaded. A production system would add human review before any action, and no company should be accused publicly from a model score alone.</p>
+<div class="btns"><button class="ghost" id="export">Export as JSON</button><button class="ghost" id="wipe">Delete all</button></div>
+<ul id="rlist" class="rlist"></ul></section>
+
+<section id="limits"><h2>Limitations and ethics</h2>
+<ul>
+<li>Scammers change wording, copy real companies and use compromised accounts.</li>
+<li>Company and domain data can be incomplete; when a check cannot run, the tool says so.</li>
+<li>Collect only necessary information and protect stored reports.</li>
+<li>No automatic blocking and no guarantee of authenticity.</li>
+</ul></section>
+
+<section id="about"><h2>About the project</h2>
+<p>AI-based fake job advertisement detection and employment fraud prevention system, by Nandhini R M and Jeevapriya M (Computer Science and Engineering) and Thariq Mohamed R (Artificial Intelligence and Data Science), New Prince Shri Bhavani College of Engineering and Technology.</p>
+<p>Planned evaluation: precision, recall, F1-score and a confusion matrix on unseen data. No measured results exist yet, so none are claimed. Future work: larger datasets, multiple classifiers, registry integrations, more languages and usability testing.</p>
+</section>
+</main>
+<footer><div class="wrap">Together for safer job opportunities. References: Vidros et al., Future Internet, 2017; scikit-learn, Flask and NLTK documentation; U.S. FTC guidance on job scams.</div></footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
