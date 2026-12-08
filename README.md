@@ -1,0 +1,2 @@
+# AI-Based-Fraudulent-Job-Advertisement-Detection-Using-Hybrid-Machine-Learning-Techniques
+An AI-powered platform that analyzes job applications, job listings, and hiring data to detect fraudulent activities, such as fake resumes, scam job postings, or biased hiring practices. It leverages machine learning (ML) and natural language processing (NLP) to flag suspicious patterns and reduce risks for both job seekers and employers.
