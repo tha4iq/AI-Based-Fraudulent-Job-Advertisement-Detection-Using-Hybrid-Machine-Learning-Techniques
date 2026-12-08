@@ -1,0 +1,18 @@
+{
+  "demo_data": false,
+  "train_size": 14304,
+  "test_size": 3576,
+  "precision": 0.9152,
+  "recall": 0.8728,
+  "f1": 0.8935,
+  "confusion_matrix": [
+    [
+      3389,
+      14
+    ],
+    [
+      22,
+      151
+    ]
+  ]
+}

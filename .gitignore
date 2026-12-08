@@ -1,0 +1,4 @@
+model.joblib
+reports.db
+__pycache__/
+*.csv
